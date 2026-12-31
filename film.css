@@ -93,10 +93,3 @@
 #scrollCue{display:flex;align-items:center;gap:1em}
 #scrollCue output{color:var(--accent)}
 .heroFoot:before{content:'';position:absolute;inset:-1px 0 auto;height:2px;background:var(--accent);transform-origin:left;transform:scaleX(var(--p,0))}
-@media(prefers-reduced-motion:reduce){
- #home .words,#home .portrait,#home .closing,#home .introBox{transform:none!important}
- #home .portraitFilm{scale:1!important;translate:none!important}
- #home .closing{left:0;right:auto}
- #home .motionTitle,#trails{display:none}
- #home .sun{--spin:0deg;--zoom:1}
-}

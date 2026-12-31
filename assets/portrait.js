@@ -94,7 +94,7 @@
     const small=mobile.matches && !(innerHeight<=560&&innerWidth>innerHeight);
     const lift=small?words.offsetHeight*.43:0;
     const move=ramp(t,0,.39), exit=ramp(t,.6,.96), center=move-exit;
-    const intro=reduced.matches ? 1-ramp(t,.60,.72) : 1-ramp(t,.015,.27), closing=ramp(t,.72,.94);
+    const intro=1-ramp(t,.015,.27), closing=ramp(t,.72,.94);
     const side=(portrait.parentElement.clientWidth*.28);
     stage.dataset.frame=frame+1;
     stage.style.setProperty('--p',t);
@@ -116,7 +116,7 @@
     const progress=clamp(t/.88);
     const eased=progress-.18*Math.sin(2*Math.PI*progress)/(2*Math.PI);
     paintPose(Math.round(112*eased));
-    if(!reduced.matches) light(t);
+    light(t);
   }
   function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(draw)}}
   function resize(){

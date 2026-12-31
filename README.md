@@ -2,7 +2,7 @@
 
 Open index.html in a modern browser or deploy this directory as a static site. Keep the assets directory beside index.html. No build step or remote dependencies are required.
 
-Scroll down to fold the arms and scroll up to reverse. No click is required. Reduced motion keeps the portrait stationary while scrolling through the arm poses. Full tour is an optional walkthrough.
+Scroll down to fold the arms and scroll up to reverse. No click is required. The portrait travels across the desktop layout as the DEVELOPER lettering passes behind it. The mobile layout keeps the portrait in view. Full tour is an optional walkthrough.
 
 ## Editing
 
