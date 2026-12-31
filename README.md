@@ -2,7 +2,7 @@
 
 Open index.html in a modern browser or deploy this directory as a static site. Keep the assets directory beside index.html. No build step or remote dependencies are required.
 
-Scroll through the first section to control the sequence. Drag the orange timeline or focus it and press the arrow keys to move one frame at a time. Home and End jump to the endpoints. Scroll or play also runs the sequence on click, and Full tour continues through the project rooms. With reduced motion enabled, the page skips the pinned intro until you choose playback or drag the timeline.
+Scroll down to fold the arms and scroll up to reverse. No click is required. Reduced motion keeps the portrait stationary while scrolling through the arm poses. Full tour is an optional walkthrough.
 
 ## Editing
 

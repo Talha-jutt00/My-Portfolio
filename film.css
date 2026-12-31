@@ -31,9 +31,6 @@
 .fold{opacity:var(--fold,0)}
 .hero .introBox{bottom:5%;left:1%;transform:none}
 #bioToggle{border-radius:30px;background:#120e0ebd;font-weight:500}
-.cue{gap:10px}
-.cue i{height:2px;background:var(--rule);width:6vw}
-.cue i:after{content:"";display:block;background:var(--accent);height:100%;transform-origin:left;transform:scaleX(var(--p,0))}
 @media(max-width:700px),(orientation:portrait) and (max-width:1080px){
  .heroMain .words{transform:none;padding-top:2svh}
  .hero h1{font-size:min(15vw,8.8svh)}
@@ -41,7 +38,6 @@
  .hero .portrait{width:100%;height:auto;right:0;container-type:size}
  .hero .sun{width:min(87%,88cqh);top:55%}
  .hero .introBox{left:0}
- .heroFoot .cue{display:flex}
  .heroFoot{letter-spacing:.04em}
 }
 @media(max-height:560px) and (orientation:landscape){
@@ -52,7 +48,6 @@
  .heroMain .words{width:58%}
  .hero .eyebrow{font-size:9px}
 }
-@media(prefers-reduced-motion:reduce){#home{height:auto}#home .hero{position:relative}#home .portraitFilm{animation:none}}
 #trails{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #sequence{position:absolute;inset:0;width:100%;height:100%}
 #home .heroMain{isolation:isolate}
@@ -65,10 +60,6 @@
 .closing{position:absolute;right:0;width:44%;opacity:0;z-index:3}
 .closing h2{font-size:min(9vw,14svh);line-height:.9;letter-spacing:-.075em;margin:.22em 0}
 .closing p:not(.eyebrow){font-size:clamp(16px,1.4vw,24px);max-width:35ch;color:var(--sub);margin-bottom:1.35em;line-height:1.46}
-#runFilm{display:flex;align-items:center;font:inherit;letter-spacing:inherit;text-transform:uppercase;min-height:44px}
-#runFilm output{color:var(--accent);font-size:1em}
-#runFilm i{background:var(--rule);height:3px}
-#runFilm i:after{transform:scaleX(calc(.035 + .965 * var(--p,0)))}
 .heroFoot{position:relative;z-index:6}
 .heroFoot #tour{justify-self:center}
 @media(max-width:700px),(orientation:portrait) and (max-width:1080px){
@@ -79,8 +70,6 @@
  .closing p:not(.eyebrow){font-size:min(4vw,2.2svh);margin:.9em 0}
  #home .heroFoot div{display:none}
  .heroFoot #tour{font-size:10px}
- #runFilm{font-size:10px;gap:6px}
- #runFilm i{width:9vw}
  .motionTitle{font-size:38vw}
 }
 @media(max-height:560px) and (orientation:landscape){
@@ -88,15 +77,6 @@
  .closing h2{font-size:10svh}
  .closing p:not(.eyebrow){font-size:3.6svh}
 }
-@media(prefers-reduced-motion:reduce){#home{height:auto}}
-#home.manual{height:350svh}
-#home.manual .hero{position:sticky;top:0}
-#scrub{position:absolute;left:0;top:-10px;margin:0;width:100%;height:20px;appearance:none;background:none;cursor:ew-resize;touch-action:pan-y;accent-color:var(--accent)}
-#scrub::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--accent) calc(var(--p,0)*100%),transparent 0)}
-#scrub::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;margin-top:-4px;background:var(--accent);box-shadow:0 0 12px #ff7b39}
-#scrub::-moz-range-thumb{background:var(--accent);border:0;border-radius:50%}
-#runFilm i{display:none}
-#runFilm output{margin-left:.3em}
 #home .portraitFilm{mask-image:linear-gradient(black 78%,transparent 100%)}
 #home .portrait{clip-path:inset(-45% -70% 0)}
 #home .heroMain{overflow:visible}
@@ -104,10 +84,19 @@
 #work .stage,#work #gallery{scale:calc(1 - .22 * var(--approach,0));transform-origin:center bottom}
 .storyList article>*{translate:calc(var(--slide,0)*50px) 0}
 @media(max-width:700px),(orientation:portrait) and (max-width:1080px){#home .portrait{clip-path:none}}
-#home.manual .hero{top:0}
 @media(prefers-reduced-motion:no-preference){
  @supports (animation-timeline:view()){
   #contact .contactMain{animation:contactRise linear both;animation-timeline:view();animation-range:entry 0% entry 78%}
   @keyframes contactRise{from{scale:.88;translate:0 4vh}to{scale:1;translate:0 0}}
  }
+}
+#scrollCue{display:flex;align-items:center;gap:1em}
+#scrollCue output{color:var(--accent)}
+.heroFoot:before{content:'';position:absolute;inset:-1px 0 auto;height:2px;background:var(--accent);transform-origin:left;transform:scaleX(var(--p,0))}
+@media(prefers-reduced-motion:reduce){
+ #home .words,#home .portrait,#home .closing,#home .introBox{transform:none!important}
+ #home .portraitFilm{scale:1!important;translate:none!important}
+ #home .closing{left:0;right:auto}
+ #home .motionTitle,#trails{display:none}
+ #home .sun{--spin:0deg;--zoom:1}
 }

@@ -3,7 +3,7 @@
   const $ = s => document.querySelector(s);
   const home=$('#home'), stage=$('.hero'), portrait=$('.portrait'), film=$('.portraitFilm');
   const words=$('.words'), end=$('.closing'), title=$('.motionTitle'), bio=$('.introBox');
-  const play=$('#runFilm'), counter=play.querySelector('output'), label=play.querySelector('span');
+  const counter=$('#scrollCue output');
   const original=film.querySelector('img'), screen=$('#sequence'), ctx=screen.getContext('2d');
   const sky=$('#trails'), ink=sky.getContext('2d');
   const mobile=matchMedia('(max-width:700px), (orientation:portrait) and (max-width:1080px)');
@@ -13,7 +13,7 @@
   const sheets=['assets/move0.webp','assets/move1.webp','assets/move2.webp','assets/move3.webp'].map(src=>{
     const image=new Image();image.src=src;return image;
   });
-  let last=-1,ready=false,scheduled=false,playing=false,animation=0;
+  let last=-1,ready=false,scheduled=false;
   // A single high-resolution layer includes hair, face, neck, collar and tie.
   const upper=document.createElement('canvas');
   upper.width=720;upper.height=540;
@@ -63,7 +63,6 @@
     node.style.transform=transform;
     if(node.inert!==(amount<.45))node.inert=amount<.45;
   }
-  const scrub=$('#scrub');
   const rooms=$('#work'), storyCards=[...document.querySelectorAll('.storyList article')];
   function revealSections(){
     const h=innerHeight, y=rooms.getBoundingClientRect().top;
@@ -77,19 +76,16 @@
   }
   const distance=()=>Math.max(1,home.offsetHeight-stage.offsetHeight);
   // Track native scroll without intercepting wheel, keyboard or touch input.
-  let shown=0,previous=0,dirty=true,seek=false;
+  let shown=0,previous=0,dirty=true;
   function draw(now){
     scheduled=false;
     const box=home.getBoundingClientRect();
     if(dirty){revealSections();dirty=false}
     if(box.bottom<0){shown=1;previous=0;return}
-    const passive=reduced.matches&&!home.classList.contains('manual');
     const length=distance();
-    const target=passive?0:clamp(-box.top/length);
+    const target=clamp(-box.top/length);
     const dt=previous?Math.min(65,now-previous):16.67;
-    const direct=seek||playing||passive||document.body.classList.contains('touring');
-    seek=false;
-    // Smooth wheel steps, but let explicit seeks and playback set the exact frame.
+    const direct=document.body.classList.contains('touring');
     shown=direct?target:shown+(target-shown)*(-Math.expm1(-dt/90));
     if(Math.abs(target-shown)<.00045||-box.top>length+60){
       shown=target;previous=0;
@@ -98,16 +94,13 @@
     const small=mobile.matches && !(innerHeight<=560&&innerWidth>innerHeight);
     const lift=small?words.offsetHeight*.43:0;
     const move=ramp(t,0,.39), exit=ramp(t,.6,.96), center=move-exit;
-    const intro=1-ramp(t,.015,.27), closing=ramp(t,.72,.94);
+    const intro=reduced.matches ? 1-ramp(t,.60,.72) : 1-ramp(t,.015,.27), closing=ramp(t,.72,.94);
     const side=(portrait.parentElement.clientWidth*.28);
     stage.dataset.frame=frame+1;
-    scrub.value=frame+1;
     stage.style.setProperty('--p',t);
     stage.style.setProperty('--spin',(-70+t*330)+'deg');
     stage.style.setProperty('--zoom',.91+.42*center+.09*exit);
     counter.value=String(frame+1).padStart(3,'0')+' / 240';
-    const hint=passive?'Enable motion':playing?'Ⅱ Pause':frame===239?'↺ Replay':frame?'▶ Play':'↓ Scroll or play';
-    if(label.textContent!==hint)label.textContent=hint;
     reveal(words,intro,'translate3d('+(-move*50)+'%,'+(-move*42)+'px,0)');
     reveal(end,closing,'translate3d('+(25*(1-closing))+'%,0,0)');
     reveal(bio,intro,'translateY('+(move*50)+'px)');
@@ -123,7 +116,7 @@
     const progress=clamp(t/.88);
     const eased=progress-.18*Math.sin(2*Math.PI*progress)/(2*Math.PI);
     paintPose(Math.round(112*eased));
-    light(t);
+    if(!reduced.matches) light(t);
   }
   function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(draw)}}
   function resize(){
@@ -131,33 +124,9 @@
     sky.width=Math.min(innerWidth,1600);
     sky.height=Math.round(sky.width*stage.offsetHeight/innerWidth);queue();
   }
-  function stop(){
-    if(!playing)return;
-    playing=false;seek=true;cancelAnimationFrame(animation);queue();
-  }
-  scrub.addEventListener('input',()=>{
-    stop();seek=true;home.classList.add('manual');
-    scrollTo({top:distance()*(Number(scrub.value)-1)/239,behavior:'instant'});
-  });
-  play.addEventListener('click',()=>{
-    if(playing){stop();return}
-    home.classList.add('manual');
-    const length=distance(), from=scrollY>=length-1?0:scrollY;
-    const start=performance.now();
-    playing=true;
-    function tick(now){
-      const y=Math.min(length,from+length*(now-start)/5500);
-      window.scrollTo({top:y,behavior:'instant'});
-      if(y>=length)stop();else animation=requestAnimationFrame(tick);
-    }
-    animation=requestAnimationFrame(tick);
-  });
-  for(const type of ['wheel','touchstart','keydown','pointerdown']){
-    addEventListener(type,e=>{if(!play.contains(e.target)||type==='wheel')stop()},{passive:true});
-  }
   addEventListener('scroll',()=>{dirty=true;queue()},{passive:true});
   addEventListener('resize',resize);
-  reduced.addEventListener('change',()=>{stop();home.classList.remove("manual");resize()});
+  reduced.addEventListener('change',resize);
   Promise.all([...sheets,original].map(image=>image.decode()))
     .then(preparePortrait).catch(()=>{screen.hidden=true});
   resize();

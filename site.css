@@ -305,7 +305,7 @@ body.enhanced #contact.in .contactMain>*{opacity:1;transform:none}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
- #home:not(.manual) .words,#home:not(.manual) .portrait{transform:none!important}
+
 }
 
 /* Maintain the same viewport width on either side of the camera journey. */

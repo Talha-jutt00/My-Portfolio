@@ -11,14 +11,14 @@
 <link rel="preload" as="font" crossorigin href="assets/Inter_700Bold.woff" type="font/woff">
 <link rel="preload" as="image" href="assets/talha.webp">
 <script>try{if(localStorage.getItem('talha-theme')==='day'){document.documentElement.dataset.theme='day';document.querySelector('meta[name="theme-color"]').content='#141a24'}}catch{}</script>
-<link href="site.css?v=scroll-7" rel="stylesheet">
+<link href="site.css?v=scroll-8" rel="stylesheet">
 <link href="rooms.css" rel="stylesheet">
-<link rel="stylesheet" href="film.css?v=7">
+<link rel="stylesheet" href="film.css?v=8">
 <script defer src="assets/three.min.js"></script>
 <script defer src="workshop.js"></script>
 <script defer src="projects.js"></script>
-<script defer src="main.js?v=scroll-7"></script>
-<script defer src="assets/portrait.js?v=scroll-7"></script>
+<script defer src="main.js?v=scroll-8"></script>
+<script defer src="assets/portrait.js?v=scroll-8"></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to my work</a>
@@ -93,8 +93,7 @@
    </div>
   </div>
   <div class="heroFoot wrap">
-   <input id="scrub" type="range" min="1" max="240" value="1" aria-label="Portrait film frame">
-   <button class="cue" id="runFilm"><span>↓ Scroll or play</span><i></i><output aria-live="off">001 / 240</output></button>
+   <span id="scrollCue">↓ Scroll to explore <output aria-live="off">001 / 240</output></span>
    <button id="tour"><i aria-hidden="true"></i>Full tour</button>
    <div><a href="https://github.com/Talha-jutt00" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/muhammad-talha-9b3934405/" target="_blank" rel="noopener">LinkedIn</a></div>
   </div>
